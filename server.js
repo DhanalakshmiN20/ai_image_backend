@@ -1,32 +1,3 @@
-
-// import 'dotenv/config';
-// import express from 'express';
-// import cors from 'cors';
-// import userRouter from './routes/userRoutes.js';
-// import connectDB from './configs/mongodb.js';
-// import imageRouter from './routes/imageRoutes.js';
-
-// // App Config
-// const PORT = process.env.PORT || 4000;
-// const app = express();
-// await connectDB();
-
-// // Intialize Middlewares
-// app.use(express.json());
-// app.use(cors({
-//   origin: 'http://localhost:5173', // ✅ Replace with your deployed frontend URL
-//   credentials: true
-// }));
-
-// // API routes
-// app.use('/api/user', userRouter);
-// app.use('/api/image', imageRouter);
-
-// app.get('/', (req, res) => res.send("API Working"));
-
-// app.listen(PORT, () => console.log('Server running on port ' + PORT));
-
-
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
@@ -34,42 +5,13 @@ import userRouter from './routes/userRoutes.js';
 import connectDB from './configs/mongodb.js';
 import imageRouter from './routes/imageRoutes.js';
 
-// // App Config
-// const PORT = process.env.PORT || 4000;
-// const app = express();
-
-// // Connect to MongoDB Atlas
-// await connectDB();
-
-// // CORS Setup — allow both localhost AND Netlify
-// app.use(cors({
-//   origin: [
-//     "http://localhost:5173",             // local frontend
-//     process.env.FRONTEND_URL            // Netlify frontend (from env)
-//   ],
-//   credentials: true
-// }));
-
-// // Middleware
-// app.use(express.json());
-
-// // API routes
-// app.use('/api/user', userRouter);
-// app.use('/api/image', imageRouter);
-
-// // Test route
-// app.get('/', (req, res) => res.send("API Working"));
-
-// app.listen(PORT, () => console.log('Server running on port ' + PORT));
-
-
-// App Config
+// Initialize app
 const app = express();
 
-// Connect to MongoDB Atlas
+// Connect to DB
 await connectDB();
 
-// CORS Setup — allow both localhost AND Netlify
+// CORS
 app.use(cors({
   origin: [
     "http://localhost:5173",
@@ -81,14 +23,14 @@ app.use(cors({
 // Middleware
 app.use(express.json());
 
-// API routes
+// Routes
 app.use('/api/user', userRouter);
 app.use('/api/image', imageRouter);
 
 // Test route
 app.get('/', (req, res) => res.send("API Working"));
 
-// IMPORTANT: Get PORT at runtime (Railway fix)
+// Correct port usage for Railway
 const port = process.env.PORT || 4000;
 
 app.listen(port, () => {
