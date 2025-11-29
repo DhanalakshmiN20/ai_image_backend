@@ -81,15 +81,22 @@ const loginUser = async (req, res) => {
 //     }
 // }
 
-
 const userCredits = async (req, res) => {
     try {
         const { userId } = req.body;
 
-        // Fetch user
+        // If userId is missing, block immediately
+        if (!userId) {
+            return res.json({
+                success: false,
+                message: "Missing userId in request",
+            });
+        }
+
+        // Fetch user safely
         const user = await userModel.findById(userId);
 
-        // if user is NOT found → return safe response
+        // If no user exists → stop and return
         if (!user) {
             return res.json({
                 success: false,
@@ -97,7 +104,7 @@ const userCredits = async (req, res) => {
             });
         }
 
-        // valid user → proceed
+        // Success → send credits
         res.json({
             success: true,
             credits: user.creditBalance,
@@ -105,10 +112,11 @@ const userCredits = async (req, res) => {
         });
 
     } catch (error) {
-        console.log(error.message);
+        console.log(error);
         res.json({ success: false, message: error.message });
     }
 };
+
 
 // razorpay gateway initialize
 const razorpayInstance = new razorpay({
