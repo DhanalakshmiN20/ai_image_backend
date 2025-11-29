@@ -66,20 +66,49 @@ const loginUser = async (req, res) => {
 }
 
 // API Controller function to get user available credits data
+// const userCredits = async (req, res) => {
+//     try {
+
+//         const { userId } = req.body
+
+//         // Fetching userdata using userId
+//         const user = await userModel.findById(userId)
+//         res.json({ success: true, credits: user.creditBalance, user: { name: user.name } })
+
+//     } catch (error) {
+//         console.log(error.message)
+//         res.json({ success: false, message: error.message })
+//     }
+// }
+
+
 const userCredits = async (req, res) => {
     try {
+        const { userId } = req.body;
 
-        const { userId } = req.body
+        // Fetch user
+        const user = await userModel.findById(userId);
 
-        // Fetching userdata using userId
-        const user = await userModel.findById(userId)
-        res.json({ success: true, credits: user.creditBalance, user: { name: user.name } })
+        // if user is NOT found → return safe response
+        if (!user) {
+            return res.json({
+                success: false,
+                message: "User not found",
+            });
+        }
+
+        // valid user → proceed
+        res.json({
+            success: true,
+            credits: user.creditBalance,
+            user: { name: user.name }
+        });
 
     } catch (error) {
-        console.log(error.message)
-        res.json({ success: false, message: error.message })
+        console.log(error.message);
+        res.json({ success: false, message: error.message });
     }
-}
+};
 
 // razorpay gateway initialize
 const razorpayInstance = new razorpay({
